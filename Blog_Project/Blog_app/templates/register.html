@@ -1,0 +1,22 @@
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="username" placeholder="Username">
+
+    <input type="email" name="email" placeholder="Email">
+
+    <input type="password" name="password" placeholder="Password">
+
+    <input type="password" name="confirm_password" placeholder="Confirm Password">
+
+    <label>
+        <input type="checkbox" required>
+        I Agree To The Terms & Conditions
+    </label>
+
+    <button type="submit">SIGN UP</button>
+</form>
+
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}

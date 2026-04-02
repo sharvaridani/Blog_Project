@@ -1,0 +1,15 @@
+<h2>My Posts</h2>
+
+<a href="{% url 'create_post' %}">➕ Create New Post</a>
+<a href="{% url 'logout' %}">Logout</a>
+<ul>
+    {% for post in posts %}
+    <li>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.content }}</p>
+
+        <a href="{% url 'edit_post' post.id %}">Edit</a>
+        <a href="{% url 'delete_post' post.id %}">Delete</a>
+    </li>
+    {% endfor %}
+</ul>

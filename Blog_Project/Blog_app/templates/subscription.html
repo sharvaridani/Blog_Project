@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Subscription Plans</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: #7fbf5f;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 80px 20px;
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .price {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .features {
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .features p {
+            margin: 8px 0;
+        }
+
+        .btn {
+            background: #e58b5b;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #d17345;
+        }
+
+        .footer {
+            background: #7fbf5f;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .footer-box {
+            margin: 10px;
+        }
+
+        .logo {
+            background: #cdeac0;
+            padding: 10px 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .footer-btn {
+            background: #e58b5b;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- BASIC -->
+        <div class="card">
+            <h2>BASIC</h2>
+            <div class="price">₹99</div>
+            <p>monthly</p>
+
+            <div class="features">
+                <p>✔ Post 30 blogs/month</p>
+                <p>❌ Turn Readers into Subscribers</p>
+                <p>❌ Add Paywalls</p>
+                <p>❌ Payment Schedules</p>
+            </div>
+
+            <button class="btn" onclick="payNow(9900)">Select And Pay</button>
+        </div>
+
+        <!-- STANDARD -->
+        <div class="card">
+            <h2>Standard</h2>
+            <div class="price">₹199</div>
+            <p>monthly</p>
+
+            <div class="features">
+                <p>✔ Post 100 blogs/month</p>
+                <p>✔ Turn Readers into Subscribers</p>
+                <p>❌ Add Paywalls</p>
+                <p>❌ Payment Schedules</p>
+            </div>
+
+            <button class="btn" onclick="payNow(19900)">Select And Pay</button>
+        </div>
+
+        <!-- PREMIUM -->
+        <div class="card">
+            <h2>Premium</h2>
+            <div class="price">₹299</div>
+            <p>monthly</p>
+
+            <div class="features">
+                <p>✔ Unlimited blogs</p>
+                <p>✔ Turn Readers into Subscribers</p>
+                <p>✔ Add Paywalls</p>
+                <p>✔ Payment Schedules</p>
+            </div>
+
+            <button class="btn" onclick="payNow(29900)">Select And Pay</button>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-box">
+                <div class="logo">Myblog</div>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <p><a href="#">About</a></p>
+                <p><a href="#">Contact</a></p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Social Links</h3>
+                <p><a href="#">Facebook</a></p>
+                <p><a href="#">Twitter</a></p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Subscription Plans</h3>
+                <button class="footer-btn">View Plans And Pricing</button>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        function payNow(amount) {
+            var options = {
+                "key": "{{ razorpay_key }}",  // from Django
+                "amount": amount,
+                "currency": "INR",
+                "name": "MyBlog",
+                "description": "Subscription Payment",
+
+                "handler": function (response) {
+                    alert("Payment Successful ✅");
+                    window.location.href = " /success/ ";
+                },
+
+                "theme": {
+                    "color": "#e58b5b"
+                }
+            };
+
+            var rzp = new Razorpay(options);
+            rzp.open();
+        }
+    </script>
+
+</body>
+
+</html>

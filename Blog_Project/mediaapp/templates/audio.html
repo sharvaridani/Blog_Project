@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+    <h2>Audio Files</h2>
+
+    <ul>
+        {% for media in audio_files %}
+        <li>{{ media.name }} - {{ media.format }} - {{ media.size }} MB</li>
+        {% empty %}
+        <li>No Audio Files Found</li>
+        {% endfor %}
+    </ul>
+
+</body>
+
+</html>
